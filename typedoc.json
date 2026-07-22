@@ -1,5 +1,5 @@
 {
-  "entryPoints": ["src"],
+  "entryPoints": ["src/Remote"],
   "entryPointStrategy": "expand",
   "out": "docs",
   "readme": "none"
