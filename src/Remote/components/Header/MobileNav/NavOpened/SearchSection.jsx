@@ -1,3 +1,11 @@
+/**
+ * Renders the mobile EKU search form and a control for returning to menu actions.
+ *
+ * @param {object} props - Search-section state.
+ * @param {boolean} props.hidden - Hides the search form when mobile search is inactive.
+ * @param {() => void} props.toggle - Closes search and restores the action row.
+ * @returns {import("react").ReactElement} The mobile search controls.
+ */
 export const SearchSection = ({ hidden, toggle }) => {
   const className = ["flex justify-around bg-eku-maroon text-base rounded-t-lg w-full", hidden ? "tw-hidden" : ""]
     .filter((element) => element)

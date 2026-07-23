@@ -1,5 +1,13 @@
 import { Banner } from "./Banner";
 
+/**
+ * Renders the shared EKU footer.
+ *
+ * The footer contains the institutional wordmark, address, social links,
+ * resource navigation, policy links, and the EKU color {@link Banner}.
+ *
+ * @returns {import("react").ReactElement} The complete site footer.
+ */
 export const Footer = () => {
   return (
     <footer className="bg-dark-gray text-white w-full material-shadow-lg">

@@ -10,6 +10,15 @@ import { useCallback, useEffect, useState, useRef, memo } from "react";
 // float selected to top (after it has been closed)
 // tooltip (like ? mark icon on factbook)
 
+/**
+ * Builds highlighted option labels for the dropdown search field.
+ *
+ * @param {object} settings - Search configuration.
+ * @param {boolean} settings.sortSearchResults - Floats matching options ahead of nonmatches.
+ * @param {string} settings.searchValue - Current case-sensitive search text.
+ * @param {string[]} settings.options - Available option labels.
+ * @returns {import("react").ReactNode[][]} Highlighted label fragments in option order.
+ */
 const generateSearchResults = ({ sortSearchResults, searchValue, options }) => {
   const quantifyMatch = (option) => (option.includes(searchValue) ? 1 : 0);
 
@@ -33,6 +42,36 @@ const generateSearchResults = ({ sortSearchResults, searchValue, options }) => {
   });
 };
 
+/**
+ * Searchable single- or multi-select dropdown.
+ *
+ * Selection state is controlled by the parent through `selected` and
+ * `handleChange`. In multiple mode, an “All” row is included whenever more
+ * than one option is available.
+ *
+ * @type {import("react").NamedExoticComponent<{
+ *   handleChange?: (option: string|undefined, wasSelected: boolean) => void,
+ *   sortSearchResults?: boolean,
+ *   selected?: Set<string>,
+ *   showSelected?: boolean,
+ *   showFraction?: boolean,
+ *   ellipsisAfter?: number,
+ *   showLabel?: boolean,
+ *   multiple?: boolean,
+ *   label?: import("react").ReactNode,
+ *   options?: string[]
+ * }>}
+ *
+ * @example
+ * <Dropdown
+ *   label="Campus"
+ *   options={["Main", "Online"]}
+ *   selected={selectedCampuses}
+ *   handleChange={handleCampusChange}
+ *   multiple
+ *   showSelected
+ * />
+ */
 export const Dropdown = memo(
   ({
     handleChange = (...params) => params,
@@ -122,6 +161,7 @@ export const Dropdown = memo(
   },
 );
 
+/** Stable component name shown by React DevTools and TypeDoc. */
 Dropdown.displayName = "Dropdown";
 
 const DropdownButton = ({
@@ -267,6 +307,11 @@ const Popover = ({ children }) => {
   );
 };
 
+/**
+ * Manages open state and outside-click dismissal for the internal dropdown popover.
+ *
+ * @returns {{popover: import("react").RefObject<HTMLElement|null>, isOpen: boolean, open: () => void}} Popover state and controls.
+ */
 const usePopover = () => {
   const popover = useRef();
 
@@ -281,7 +326,16 @@ const usePopover = () => {
   return { popover, isOpen, open };
 };
 
-// Improved version of https://usehooks.com/useOnClickOutside/
+/**
+ * Invokes a handler after a completed click begins and ends outside an element.
+ *
+ * Tracking the pointer start prevents clicks that begin inside the popover and
+ * finish outside from closing it unexpectedly.
+ *
+ * @param {import("react").RefObject<HTMLElement|null>} ref - Element considered inside.
+ * @param {(event: MouseEvent) => void} handler - Callback for confirmed outside clicks.
+ * @returns {void}
+ */
 const useClickOutside = (ref, handler) => {
   useEffect(() => {
     let startedInside = false;

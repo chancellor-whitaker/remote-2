@@ -1,3 +1,14 @@
+/**
+ * Renders the mobile menu's primary action row.
+ *
+ * The Search action prevents navigation and asks the parent to reveal the
+ * dedicated mobile search form.
+ *
+ * @param {object} props - Action-row state.
+ * @param {() => void} props.toggle - Opens the mobile search section.
+ * @param {boolean} props.hidden - Hides the row while search is active.
+ * @returns {import("react").ReactElement} Apply, information, and search actions.
+ */
 export const ButtonsSection = ({ toggle, hidden }) => {
   const className = [
     "flex justify-around bg-eku-maroon text-white text-base py-4 divide-x divide-white rounded-t-lg w-full",

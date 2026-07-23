@@ -1,3 +1,8 @@
+/**
+ * Renders the desktop search form submitted to the public EKU search endpoint.
+ *
+ * @returns {import("react").ReactElement} A responsive search panel.
+ */
 export const SearchBar = () => {
   return (
     <div

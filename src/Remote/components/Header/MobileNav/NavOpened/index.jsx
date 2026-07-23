@@ -3,6 +3,17 @@ import { useState } from "react";
 import { ButtonsSection } from "./ButtonsSection";
 import { SearchSection } from "./SearchSection";
 
+/**
+ * Renders the expanded mobile navigation overlay.
+ *
+ * The overlay owns its internal search/menu mode while the parent controls
+ * whether the entire expanded navigation is visible.
+ *
+ * @param {object} props - Expanded navigation state.
+ * @param {() => void} props.toggle - Closes the expanded mobile navigation.
+ * @param {boolean} props.hidden - Hides the expanded navigation when closed.
+ * @returns {import("react").ReactElement} The full mobile menu overlay.
+ */
 export const NavOpened = ({ toggle, hidden }) => {
   const className = ["lg:tw-hidden flex flex-col w-full bg-white z-50", hidden ? "tw-hidden" : ""]
     .filter((element) => element)

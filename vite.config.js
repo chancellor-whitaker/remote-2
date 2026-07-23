@@ -21,13 +21,13 @@ export default defineConfig(({ mode }) => ({
     },
     outDir: "wrapper",
   },
+  define:
+    mode === "production" ? { "process.env.NODE_ENV": '"production"' } : {},
   plugins: [
     react({
       babel: { plugins: ["styled-jsx/babel"] },
     }),
   ],
-  define:
-    mode === "production" ? { "process.env.NODE_ENV": '"production"' } : {},
   server: { open: true },
   base: "",
 }));

@@ -1,6 +1,14 @@
 import { useData } from "../../../resources/hooks/useData";
 import { NavLink } from "./NavLink";
 
+/**
+ * Loads and renders the remote sidebar navigation definition.
+ *
+ * Each server-provided section contains a heading and a list of `{label, href}`
+ * items. Nothing is rendered for the list body until the JSON request resolves.
+ *
+ * @returns {import("react").ReactElement} The page sidebar and its navigation groups.
+ */
 export const Sidebar = () => {
   const lists = useData("https://www.irserver2.eku.edu/Libraries/json/sidebar.json");
 

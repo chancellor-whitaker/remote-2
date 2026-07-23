@@ -1,3 +1,16 @@
+/**
+ * Renders a styled link used in sidebar navigation lists.
+ *
+ * The root element can be replaced through `as`; additional props are forwarded
+ * to that element. The default child content is an example icon and label.
+ *
+ * @param {object} props - Link content and presentation.
+ * @param {import("react").ReactNode} [props.children] - Link label or custom content.
+ * @param {string} [props.className] - Additional CSS classes.
+ * @param {string} [props.href="#"] - Destination passed to the root element.
+ * @param {string|import("react").ElementType} [props.as="a"] - Root element or component.
+ * @returns {import("react").ReactElement} A styled sidebar navigation item.
+ */
 export const NavLink = ({
   children = (
     <>

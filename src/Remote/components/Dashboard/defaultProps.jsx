@@ -1,3 +1,21 @@
+/**
+ * Default presentation and sample content used by {@link Dashboard}.
+ *
+ * Applications normally override `children` with their own report or page
+ * content. The default renderer remains useful when callers only need to set a
+ * heading, toolbar, stack spacing, or root element.
+ *
+ * @type {{
+ *   children: import("react").ReactNode,
+ *   toolbar: import("react").ReactNode,
+ *   renderer: (parts: {children: import("react").ReactNode, toolbar: import("react").ReactNode, heading: import("react").ReactNode}) => import("react").ReactNode,
+ *   heading: import("react").ReactNode,
+ *   className: string,
+ *   vstack: boolean,
+ *   as: string,
+ *   gap: number
+ * }}
+ */
 export const defaultProps = {
   children: (
     <>

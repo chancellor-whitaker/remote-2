@@ -1,3 +1,11 @@
+/**
+ * Renders the collapsed mobile header with the EKU wordmark and menu button.
+ *
+ * @param {object} props - Collapsed navigation state.
+ * @param {() => void} props.toggle - Opens the expanded mobile navigation.
+ * @param {boolean} props.hidden - Hides this collapsed header while the menu is open.
+ * @returns {import("react").ReactElement} The collapsed mobile navigation bar.
+ */
 export const Nav = ({ toggle, hidden }) => {
   const className = ["lg:tw-hidden w-full bg-eku-maroon z-49", hidden ? "tw-hidden" : ""]
     .filter((element) => element)

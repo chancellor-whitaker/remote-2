@@ -1,6 +1,15 @@
 import { useEffect } from "react";
 
-// Improved version of https://usehooks.com/useOnClickOutside/
+/**
+ * Calls a handler when a click starts and finishes outside the referenced element.
+ *
+ * Separate start tracking avoids closing the popover when a pointer gesture
+ * begins inside the element and ends outside it.
+ *
+ * @param {import("react").RefObject<HTMLElement|null>} ref - Element considered inside the interaction boundary.
+ * @param {(event: MouseEvent) => void} handler - Callback invoked for confirmed outside clicks.
+ * @returns {void}
+ */
 export const useClickOutside = (ref, handler) => {
   useEffect(() => {
     let startedInside = false;

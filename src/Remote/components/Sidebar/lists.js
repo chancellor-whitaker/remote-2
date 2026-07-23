@@ -1,3 +1,11 @@
+/**
+ * Static sidebar navigation data retained for local use and development.
+ *
+ * The live {@link Sidebar} currently loads the equivalent structure from the
+ * EKU JSON endpoint. Each group has a heading and ordered link items.
+ *
+ * @type {Array<{heading: string, items: Array<{label: string, href: string}>}>}
+ */
 export const lists = [
   {
     items: [

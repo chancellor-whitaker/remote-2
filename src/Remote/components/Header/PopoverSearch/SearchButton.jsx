@@ -1,3 +1,8 @@
+/**
+ * Renders the icon button that opens the desktop search popover.
+ *
+ * @returns {import("react").ReactElement} An accessible search trigger button.
+ */
 export const SearchButton = () => {
   return (
     <button className="btn btn-ghost btn-circle" aria-label="Search">

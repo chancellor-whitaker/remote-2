@@ -1,6 +1,14 @@
 import { PopoverSearch } from "./PopoverSearch";
 import { MobileNav } from "./MobileNav";
 
+/**
+ * Renders the shared EKU site header for desktop and mobile layouts.
+ *
+ * Desktop navigation includes utility links, the primary menu, and a popover
+ * search. {@link MobileNav} supplies the compact navigation experience.
+ *
+ * @returns {import("react").ReactElement} The responsive site header.
+ */
 export const Header = () => {
   return (
     <div className="w-full material-shadow-lg" style={{ zIndex: 998 }} id="header-group">
